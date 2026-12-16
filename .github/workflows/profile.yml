@@ -1,0 +1,61 @@
+name: Board-Profile
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: board-profile
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    # neues oder geändertes Profil: automatisch prüfen, Ergebnis als Kommentar
+    if: github.event.action != 'labeled' && contains(github.event.issue.body, 'dartbridge-profil')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Profil prüfen
+        env:
+          BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          set +e
+          python3 tools/profile_tool.py check > bericht.md
+          ok=$?
+          set -e
+          gh label create board-profil --color 1d9a4b --description "Eingereichtes Board-Profil" 2>/dev/null || true
+          gh label create freigeben --color f2c94c --description "Profil übernehmen" 2>/dev/null || true
+          gh issue edit "$N" --add-label board-profil
+          gh issue comment "$N" --body-file bericht.md
+
+  freigeben:
+    # Label „freigeben“ (nur Repo-Betreuer können Labels setzen): Profil übernehmen, Issue schließen
+    if: github.event.action == 'labeled' && github.event.label.name == 'freigeben'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Profil übernehmen
+        env:
+          BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          WHO: ${{ github.event.issue.user.login }}
+        run: |
+          if ! python3 tools/profile_tool.py add "$N" "$WHO" > ergebnis.txt; then
+            gh issue comment "$N" --body-file ergebnis.txt
+            gh issue edit "$N" --remove-label freigeben
+            exit 1
+          fi
+          id=$(tail -1 ergebnis.txt)
+          git config user.name "dartbridge-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profiles index.json
+          git commit -m "Board-Profil $id (#$N)"
+          git push
+          gh issue close "$N" --comment "✅ Übernommen als \`profiles/$id.json\` – danke! Das Board kommt mit dem nächsten DartBridge-Update."
