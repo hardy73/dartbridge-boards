@@ -3,7 +3,7 @@
 // hardy73/dartbridge-boards an – so kann jeder ein Profil teilen, ohne ein GitHub-Konto zu haben.
 // Der GitHub-Schlüssel (GITHUB_TOKEN) liegt nur hier als Secret und darf nur Issues dieses einen Repos anlegen.
 //
-// Umgebung:  GITHUB_TOKEN (Secret)   REPO (z. B. "hardy73/dartbridge-boards")
+// Umgebung:  GITHUB_TOKEN (Secret)   REPO ("hardy73/dartbridge-boards")
 //            RL (optional, KV-Namespace für die Begrenzung auf 5 Profile pro Stunde und Adresse)
 
 const MAX_BODY = 64 * 1024;
