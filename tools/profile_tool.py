@@ -84,7 +84,7 @@ def validate(p: dict) -> tuple[dict, list[str], list[str]]:
     p["codes"] = codes
     miss = [k for k in FIELDS if k not in codes]
     if len(codes) < 60:
-        err.append(f"Nur {len(codes)} von 82 Feldern eingelernt – zu wenig für ein brauchbares Profil.")
+        err.append(f"Nur {len(codes)} von 82 Feldern angelernt – zu wenig für ein brauchbares Profil.")
     elif miss:
         info.append(f"{len(miss)} Felder fehlen: " + ", ".join(miss[:12]) + (" …" if len(miss) > 12 else ""))
     for k in ("button", "miss", "hello"):
@@ -126,7 +126,7 @@ def validate(p: dict) -> tuple[dict, list[str], list[str]]:
     if len(json.dumps(p)) > 40000:
         err.append("Profil ist ungewöhnlich groß.")
     if not p.get("button"):
-        info.append("Kein Knopf für den Spielerwechsel eingelernt.")
+        info.append("Kein Knopf für den Spielerwechsel angelernt.")
     return p, err, info
 
 

@@ -1,5 +1,5 @@
 // DartBridge-Profil-Relay (Cloudflare Worker)
-// Nimmt eingelernte Board-Profile aus der DartBridge-Weboberfläche an und legt dafür ein Issue in
+// Nimmt angelernte Board-Profile aus der DartBridge-Weboberfläche an und legt dafür ein Issue in
 // hardy73/dartbridge-boards an – so kann jeder ein Profil teilen, ohne ein GitHub-Konto zu haben.
 // Der GitHub-Schlüssel (GITHUB_TOKEN) liegt nur hier als Secret und darf nur Issues dieses einen Repos anlegen.
 //
@@ -24,7 +24,7 @@ export function issueBody(sub) {
     `- **Bluetooth-Name:** ${md(clip(p.advertised_name, 40)) || "–"}`,
     `- **Hersteller:** ${md(clip(sub.maker, 60)) || "–"}`,
     `- **Felder:** ${codes} von 82${p.button ? ", Knopf" : ""}${p.miss ? ", Fehlwurf" : ""}${p.hello ? ", Kennung" : ""}`,
-    `- **Eingelernt mit:** DartBridge ${md(clip(sub.version, 30)) || "?"}${sub.mode ? " · " + md(clip(sub.mode, 30)) : ""}`,
+    `- **Angelernt mit:** DartBridge ${md(clip(sub.version, 30)) || "?"}${sub.mode ? " · " + md(clip(sub.mode, 30)) : ""}`,
   ];
   if (sub.apps) meta.push(`- **Getestet mit App:** ${md(clip(sub.apps, 120))}`);
   if (sub.comment) meta.push("", "**Kommentar:**", "", md(clip(sub.comment, 1000)));

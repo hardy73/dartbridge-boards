@@ -1,12 +1,12 @@
 # DartBridge – Board-Profile
 
-Hier sammeln sich Bluetooth-Dartboards, die DartBridge-Nutzer mit dem **Board-Assistenten** eingelernt haben.
+Hier sammeln sich Bluetooth-Dartboards, die DartBridge-Nutzer mit dem **Board-Assistenten** angelernt haben.
 Jedes Profil beschreibt, welche Nachricht das Board für welches Feld schickt – damit kann DartBridge das Board
 lesen (Quelle) oder für Apps nachspielen (Ausgang).
 
 ## Ein Board teilen
 
-1. In der DartBridge-Weboberfläche: *Quelle → Bluetooth-Board → ✨ Neues Board einlernen*.
+1. In der DartBridge-Weboberfläche: *Quelle → Bluetooth-Board → ✨ Neues Board anlernen*.
 2. Nach dem Speichern auf **Mit der Community teilen** tippen. Das Profil landet hier als Issue –
    ein GitHub-Konto ist dafür nicht nötig.
 3. Eine automatische Prüfung kommentiert das Issue. Nach der Freigabe ist das Board ab dem nächsten
