@@ -1,4 +1,4 @@
-name = "dartbridge-relay"
+name = "relay"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
@@ -7,6 +7,6 @@ REPO = "hardy73/dartbridge-boards"
 
 # Optional: Begrenzung auf 5 Profile pro Stunde und Adresse.
 # Anlegen mit:  npx wrangler kv namespace create RL   – dann die ausgegebene id hier eintragen und die # entfernen.
-# [[kv_namespaces]]
-# binding = "RL"
-# id = "…"
+[[kv_namespaces]]
+binding = "RL"
+id = "9f822e6ff6304eb485b25fc127419f65"
