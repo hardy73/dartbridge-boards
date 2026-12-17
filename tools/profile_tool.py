@@ -25,7 +25,7 @@ HEX = re.compile(r"^[0-9a-f]{2,128}(,[0-9a-f]{2,128})*$")
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^[0-9a-f]{4}$")
 ALLOWED = {"protocol", "model", "maker", "note", "advertised_name", "advertised_service_uuids", "manufacturer_data",
            "service_data", "service_uuid", "notify_uuid", "services", "codes", "button", "miss", "hello", "repeat",
-           "learned", "captured", "source", "apps", "photo"}
+           "learned", "captured", "source", "apps", "photo", "replies", "app_init"}
 
 
 def extract(body: str) -> dict:
@@ -64,7 +64,8 @@ def validate(p: dict) -> tuple[dict, list[str], list[str]]:
         for s, chars in svcs.items():
             if not UUID.match(str(s).lower()) or not isinstance(chars, dict):
                 err.append(f"Dienst „{s}“ ist ungültig."); continue
-            clean[s.lower()] = {c.lower(): {"properties": [str(x) for x in (v or {}).get("properties", [])][:8], "value": None}
+            clean[s.lower()] = {c.lower(): {"properties": [str(x) for x in (v or {}).get("properties", [])][:8],
+                                            "value": _hexval((v or {}).get("value"))}
                                 for c, v in chars.items() if UUID.match(str(c).lower())}
         p["services"] = clean
     codes = p.get("codes")
@@ -91,6 +92,22 @@ def validate(p: dict) -> tuple[dict, list[str], list[str]]:
         p[k] = str(v).lower() if v else None
         if p[k] and not HEX.match(p[k]):
             err.append(f"„{k}“ ist kein gültiger Code.")
+    # Profi-Mitschnitt: Antworten des Boards auf Befehle der App, Start-Befehle der App
+    rp = p.get("replies")
+    if rp:
+        p["replies"] = {str(k).lower(): str(v).lower() for k, v in rp.items()
+                        if isinstance(rp, dict) and HEX.match(str(k).lower()) and HEX.match(str(v).lower())}
+        if len(p["replies"]) != len(rp):
+            err.append("Ungültige Einträge bei den Antworten des Boards.")
+        info.append(f"Profi-Mitschnitt: {len(p['replies'])} Antworten des Boards")
+    ai = p.get("app_init")
+    if ai:
+        ok = [{"char": str(x.get("char", "")).lower(), "hex": str(x.get("hex", "")).lower()} for x in ai
+              if isinstance(x, dict) and HEX.match(str(x.get("hex", "")).lower()) and UUID.match(str(x.get("char", "")).lower())][:20]
+        if len(ok) != len(ai):
+            err.append("Ungültige Start-Befehle.")
+        p["app_init"] = ok
+        info.append(f"Profi-Mitschnitt: {len(ok)} Start-Befehle der App")
     try:
         p["repeat"] = max(1, min(3, int(p.get("repeat") or 1)))
     except Exception:
@@ -111,6 +128,11 @@ def validate(p: dict) -> tuple[dict, list[str], list[str]]:
     if not p.get("button"):
         info.append("Kein Knopf für den Spielerwechsel eingelernt.")
     return p, err, info
+
+
+def _hexval(v):
+    v = str(v or "").lower()
+    return v if v and len(v) <= 1024 and re.fullmatch(r"[0-9a-f]*", v) and len(v) % 2 == 0 else None
 
 
 def report(p: dict, err: list[str], info: list[str]) -> str:
