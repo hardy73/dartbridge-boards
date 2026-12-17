@@ -1,4 +1,18 @@
 {
- "updated": "2026-12-16",
- "profiles": []
+ "updated": "2026-12-17",
+ "profiles": [
+  {
+   "id": "testboardbittenichtfreigeben",
+   "model": "Testboard (bitte nicht freigeben)",
+   "names": [
+    "TESTBOARD"
+   ],
+   "fields": 82,
+   "community": {
+    "issue": 1,
+    "by": "hardy73",
+    "date": "2026-12-17"
+   }
+  }
+ ]
 }
