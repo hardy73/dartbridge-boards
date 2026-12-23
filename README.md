@@ -29,3 +29,7 @@ einträgst (Hersteller, App, Kommentar) – keine Adressen, keine WLAN- oder Kon
 
 Issue ansehen, den Prüfbericht lesen und das Label **freigeben** setzen. Die Action legt
 `profiles/<name>.json` an, aktualisiert `index.json` und schließt das Issue.
+
+## Lizenz
+
+Eingereichte Profile stehen unter CC0 1.0 (frei nutzbar), siehe [LICENSE.md](LICENSE.md).
